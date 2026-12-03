@@ -1,5 +1,6 @@
 # Godot 4+ specific ignores
 .godot/
+/models/
 /android/
 
 ## Ignore Visual Studio temporary files, build results, and
