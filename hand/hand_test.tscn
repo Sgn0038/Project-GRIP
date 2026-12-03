@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dyjhnxxqfrnoo"]
 
 [ext_resource type="PackedScene" uid="uid://b8cwnoqughv10" path="res://hand/hand.tscn" id="1_bgou6"]
+[ext_resource type="Script" uid="uid://ccf5wi13okirm" path="res://Main.cs" id="2_y14a5"]
+[ext_resource type="Script" uid="uid://lst3obfs8bwu" path="res://received_data_label.gd" id="3_8rq6b"]
 
 [sub_resource type="GDScript" id="GDScript_fm8fw"]
 script/source = "extends Node3D
@@ -192,8 +194,65 @@ tick_count = 8
 ticks_on_borders = true
 ticks_position = 3
 
+[node name="Main" parent="Camera3D" unique_id=2030606603]
+
+[node name="Main" type="Control" parent="." unique_id=1018393565]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 36.0
+offset_right = 6.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_y14a5")
+
+[node name="Title Label" type="Label" parent="Main" unique_id=724637503]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Godot test demo started!"
+
+[node name="Status Label" type="Label" parent="Main" unique_id=2039485299]
+layout_mode = 0
+offset_top = 23.0
+offset_right = 266.0
+offset_bottom = 46.0
+text = "Connection Status: Not Connected"
+
+[node name="Scan and Connect" type="Button" parent="Main" unique_id=875813973]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 47.0
+offset_right = 50.0
+offset_bottom = 78.0
+text = "Scan and Connect
+"
+
+[node name="Disconnect" type="Button" parent="Main" unique_id=1188492021]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 81.0
+offset_right = 77.0
+offset_bottom = 112.0
+text = "Disconnect"
+
+[node name="Received Data Label" type="Label" parent="Main" unique_id=293261733]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 115.0
+offset_right = 119.0
+offset_bottom = 138.0
+text = "Received Data:"
+script = ExtResource("3_8rq6b")
+apply_to_all_fingers = true
+
 [connection signal="value_changed" from="Camera3D/HandPanel/VBoxContainer/HBoxThumb/HSlider" to="." method="_on_thumb_value_changed"]
 [connection signal="value_changed" from="Camera3D/HandPanel/VBoxContainer/HBoxIndex/HSlider" to="." method="_on_index_value_changed"]
 [connection signal="value_changed" from="Camera3D/HandPanel/VBoxContainer/HBoxMiddle/HSlider" to="." method="_on_middle_value_changed"]
 [connection signal="value_changed" from="Camera3D/HandPanel/VBoxContainer/HBoxRing/HSlider" to="." method="_on_ring_value_changed"]
 [connection signal="value_changed" from="Camera3D/HandPanel/VBoxContainer/HBoxLittle/HSlider" to="." method="_on_little_value_changed"]
+[connection signal="pressed" from="Main/Scan and Connect" to="Main" method="OnScannerButtonPressed"]
+[connection signal="pressed" from="Main/Disconnect" to="Main" method="OnDisconnectButtonPressed"]

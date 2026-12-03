@@ -10,14 +10,19 @@ config_version=5
 
 [application]
 
-config/name="Project-Grip"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+config/name="Test_Demo"
+run/main_scene="uid://dyjhnxxqfrnoo"
+config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[dotnet]
+
+project/assembly_name="Test_Demo"
 
 [physics]
 
